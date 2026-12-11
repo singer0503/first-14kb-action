@@ -1,0 +1,19 @@
+{
+  "name": "first-14kb-action",
+  "version": "1.0.0",
+  "description": "Zero-dependency GitHub Action that checks whether critical HTML SEO and rendering landmarks fit inside the initial 14 KiB TCP congestion window via secu.tools.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "smoke": "node scripts/smoke-live.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/singer0503/first-14kb-action.git"
+  },
+  "license": "MIT"
+}

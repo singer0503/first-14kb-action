@@ -1,0 +1,55 @@
+name: 'First 14 KiB Check (secu.tools)'
+description: 'Verify that <title>, canonical, <h1>, and main text fit inside the initial 14 KiB TCP congestion window via secu.tools.'
+author: 'secu.tools'
+branding:
+  icon: 'activity'
+  color: 'gray-dark'
+
+inputs:
+  url:
+    description: 'Public domain or URL to inspect (e.g., https://example.com or example.com).'
+    required: true
+  endpoint:
+    description: 'First 14 KiB API endpoint.'
+    required: false
+    default: 'https://secu.tools/api/first-14kb'
+  fail-on:
+    description: 'Exit non-zero threshold: fail | warn | never.'
+    required: false
+    default: 'fail'
+  comment-pr:
+    description: 'Upsert a single PR comment using marker <!-- secu-tools-first-14kb -->.'
+    required: false
+    default: 'true'
+  github-token:
+    description: 'GitHub token used only for PR comment upsert via the GitHub REST API.'
+    required: false
+    default: ${{ github.token }}
+  follow-suggested-domain:
+    description: 'When the API returns 422 CROSS_ORIGIN_REDIRECT with suggested_domain, automatically re-check suggested_domain once.'
+    required: false
+    default: 'true'
+  timeout-ms:
+    description: 'HTTP request timeout in milliseconds.'
+    required: false
+    default: '15000'
+
+outputs:
+  verdict:
+    description: 'Overall verdict: pass | warn | fail | rate_limited | error.'
+  status-code:
+    description: 'HTTP status code returned by the probed page.'
+  http-version:
+    description: 'HTTP protocol version negotiated by the probe (e.g., HTTP/2.0).'
+  compressed-bytes:
+    description: 'Wire-compressed gzip byte count, or empty string if uncompressed.'
+  title-in-14kb:
+    description: 'Whether <title> completes within the first 14,336 bytes (true | false).'
+  canonical-in-14kb:
+    description: 'Whether <link rel="canonical"> completes within the first 14,336 bytes (true | false).'
+  report-url:
+    description: 'Direct interactive report URL on secu.tools.'
+
+runs:
+  using: 'node20'
+  main: 'src/index.mjs'
