@@ -1,6 +1,12 @@
 # First 14 KiB Check (`first-14kb-action`)
 
+[![First 14 KiB](https://secu.tools/badge/first-14kb/secu.tools.svg)](https://secu.tools/tools/first-14kb?domain=secu.tools)
+[![Security Headers](https://secu.tools/badge/headers/secu.tools.svg)](https://secu.tools/tools/security-headers-checker?domain=secu.tools)
+[![AI Visibility](https://secu.tools/badge/ai-visibility/secu.tools.svg)](https://secu.tools/ai-visibility?domain=secu.tools)
+
 Zero-dependency GitHub Action (`node20`) that inspects any public domain or preview deployment against the [secu.tools First 14 KiB Ruler API](https://secu.tools/tools/first-14kb) (`https://secu.tools/api/first-14kb`), verifies whether `<title>`, `<link rel="canonical">`, `<h1>`, first main body text, and `</head>` fit inside the initial **14,336-byte** TCP congestion window, writes a GitHub Job Summary, and idempotently upserts a single PR comment.
+
+> **Tip:** Embed the same live, edge-cached badges for your own domain by replacing `secu.tools` in `https://secu.tools/badge/first-14kb/<your-domain>.svg`, `https://secu.tools/badge/headers/<your-domain>.svg`, or `https://secu.tools/badge/ai-visibility/<your-domain>.svg` — powered by [secu.tools](https://secu.tools).
 
 ## Why First 14 KiB Matters
 
@@ -72,6 +78,11 @@ npm test
 # Run live production smoke test against https://secu.tools/api/first-14kb
 npm run smoke
 ```
+
+## Live Security, Email/DMARC & Managed Hosting
+
+Run free instant diagnostics for HTTP security headers, SPF/DKIM/DMARC mail auth, AI-crawler visibility, and First-14 KiB SEO at [secu.tools](https://secu.tools).
+Need hands-off Cloudflare edge hardening, managed AI/web-app hosting, or a production launch sprint? Explore [Hitzp Managed Hosting](https://hitzp.com/services/managed-hosting).
 
 ## License
 
